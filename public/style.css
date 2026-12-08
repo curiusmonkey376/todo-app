@@ -1,12 +1,41 @@
 * { box-sizing: border-box; }
-body { margin: 0; background: #f3f5f1; color: #1d2a24; font: 1rem/1.5 system-ui, sans-serif; }
+:root {
+  color-scheme: light;
+  --page: #f3f5f1;
+  --text: #1d2a24;
+  --muted: #536158;
+  --border: #a9b5ad;
+  --rule: #d5dcd7;
+  --field: #fff;
+  --accent: #1f6b4a;
+  --accent-text: #fff;
+  --delete: #9b2c2c;
+  --focus: #075ea8;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #121a16;
+  --text: #e4eee8;
+  --muted: #b2c2b8;
+  --border: #718278;
+  --rule: #39483f;
+  --field: #1b2720;
+  --accent: #83d6aa;
+  --accent-text: #102218;
+  --delete: #ff9b9b;
+  --focus: #8ecbff;
+}
+body { margin: 0; background: var(--page); color: var(--text); font: 1rem/1.5 system-ui, sans-serif; }
 main { max-width: 34rem; margin: 3rem auto; padding: 0 1rem; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+h1 { margin: 0 0 1rem; }
 form { display: flex; gap: .5rem; }
-input[type="text"] { flex: 1; min-width: 0; padding: .65rem .8rem; border: 1px solid #a9b5ad; border-radius: 6px; font: inherit; }
-button { padding: .65rem 1rem; border: 0; border-radius: 6px; background: #1f6b4a; color: #fff; font: inherit; cursor: pointer; }
+input[type="text"] { flex: 1; min-width: 0; padding: .65rem .8rem; border: 1px solid var(--border); border-radius: 6px; background: var(--field); color: var(--text); font: inherit; }
+button { padding: .65rem 1rem; border: 0; border-radius: 6px; background: var(--accent); color: var(--accent-text); font: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 ul { list-style: none; margin: 1.25rem 0; padding: 0; }
-li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid #d5dcd7; }
+li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--rule); }
 li label { display: flex; align-items: center; gap: .6rem; min-width: 0; overflow-wrap: anywhere; }
-li.done span { color: #66736b; text-decoration: line-through; }
-.delete { padding: .25rem .5rem; background: none; color: #9b2c2c; }
+li.done span { color: var(--muted); text-decoration: line-through; }
+.delete { padding: .25rem .5rem; background: none; color: var(--delete); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
