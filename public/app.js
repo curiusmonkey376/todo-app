@@ -1,0 +1,54 @@
+import { addTodo, toggleTodo, removeTodo, countRemaining, parseTodos } from './todos.js';
+
+const KEY = 'todos';
+const form = document.querySelector('#add-form');
+const input = document.querySelector('#new-todo');
+const list = document.querySelector('#todo-list');
+const count = document.querySelector('#count');
+const empty = document.querySelector('#empty');
+
+let todos = parseTodos(localStorage.getItem(KEY));
+
+function update(next) {
+  todos = next;
+  localStorage.setItem(KEY, JSON.stringify(todos));
+  render();
+}
+
+function render() {
+  list.replaceChildren(...todos.map((todo) => {
+    const item = document.createElement('li');
+    item.className = todo.done ? 'done' : '';
+
+    const label = document.createElement('label');
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.checked = todo.done;
+    box.addEventListener('change', () => update(toggleTodo(todos, todo.id)));
+    const text = document.createElement('span');
+    text.textContent = todo.text;
+    label.append(box, text);
+
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'delete';
+    del.textContent = 'Delete';
+    del.setAttribute('aria-label', `Delete ${todo.text}`);
+    del.addEventListener('click', () => update(removeTodo(todos, todo.id)));
+
+    item.append(label, del);
+    return item;
+  }));
+  const left = countRemaining(todos);
+  count.textContent = `${left} ${left === 1 ? 'task' : 'tasks'} left`;
+  empty.hidden = todos.length > 0;
+}
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  update(addTodo(todos, input.value));
+  input.value = '';
+  input.focus();
+});
+
+render();

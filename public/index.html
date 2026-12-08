@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>To-do</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>To-do</h1>
+    <form id="add-form">
+      <label class="sr-only" for="new-todo">New task</label>
+      <input id="new-todo" type="text" placeholder="What needs doing?" maxlength="200" autocomplete="off" required>
+      <button type="submit">Add</button>
+    </form>
+    <p id="empty">Nothing here yet. Add your first task.</p>
+    <ul id="todo-list"></ul>
+    <p id="count" aria-live="polite"></p>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
