@@ -17,4 +17,4 @@
 ## Project commands
 - Install: nothing to install (no dependencies)
 - Run: `npm start`, then open http://localhost:3000
-- Test: `npm test`
+- Test: `npm test`, then the TestSprite tests listed in `testsprite.conf` (each run spends credits)
