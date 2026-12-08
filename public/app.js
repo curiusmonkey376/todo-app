@@ -14,8 +14,6 @@ function applyTheme() {
   document.documentElement.dataset.theme = theme.current;
   document.documentElement.style.colorScheme = theme.current;
   themeButton.textContent = theme.current === 'dark' ? 'Use light theme' : 'Use dark theme';
-  themeButton.setAttribute('aria-label', `Switch to ${theme.current === 'dark' ? 'light' : 'dark'} theme`);
-  themeButton.setAttribute('aria-pressed', String(theme.current === 'dark'));
 }
 
 applyTheme();
