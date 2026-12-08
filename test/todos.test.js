@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { addTodo, toggleTodo, removeTodo, clearCompleted, countRemaining, parseTodos } from '../public/todos.js';
+import { addTodo, toggleTodo, removeTodo, clearCompleted, countRemaining, filterTodos, parseTodos } from '../public/todos.js';
 
 const sample = [{ id: 'a', text: 'Milk', done: false }, { id: 'b', text: 'Eggs', done: true }];
 
@@ -32,6 +32,16 @@ test('leaves a list with no completed tasks unchanged', () => assert.deepEqual(c
   { id: 'a', text: 'Milk', done: false },
 ]), [{ id: 'a', text: 'Milk', done: false }]));
 test('counts unfinished tasks', () => assert.equal(countRemaining(sample), 1));
+test('filters by case-insensitive substring without changing the list', () => {
+  const todos = [{ id: 'a', text: 'Buy Oat Milk', done: false }, { id: 'b', text: 'Eggs', done: true }];
+  assert.deepEqual(filterTodos(todos, 'OAT'), [todos[0]]);
+  assert.deepEqual(todos, [{ id: 'a', text: 'Buy Oat Milk', done: false }, { id: 'b', text: 'Eggs', done: true }]);
+});
+test('blank and whitespace queries show every task', () => {
+  assert.equal(filterTodos(sample, '').length, sample.length);
+  assert.equal(filterTodos(sample, '  \t ').length, sample.length);
+});
+test('non-matching query returns no tasks', () => assert.deepEqual(filterTodos(sample, 'coffee'), []));
 test('survives missing or corrupt saved data', () => {
   for (const bad of [null, '', '{oops', '{}', '[null]']) assert.deepEqual(parseTodos(bad), []);
 });

@@ -30,6 +30,7 @@ main { max-width: 34rem; margin: 3rem auto; padding: 0 1rem; }
 header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 h1 { margin: 0 0 1rem; }
 form { display: flex; gap: .5rem; }
+#search-todos { display: block; width: 100%; margin-top: .75rem; }
 input[type="text"] { flex: 1; min-width: 0; padding: .65rem .8rem; border: 1px solid var(--border); border-radius: 6px; background: var(--field); color: var(--text); font: inherit; }
 input[type="text"]::placeholder { color: var(--muted); opacity: 1; }
 button { padding: .65rem 1rem; border: 0; border-radius: 6px; background: var(--accent); color: var(--accent-text); font: inherit; cursor: pointer; }
