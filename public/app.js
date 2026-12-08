@@ -1,4 +1,5 @@
 import { addTodo, toggleTodo, removeTodo, countRemaining, parseTodos } from './todos.js';
+import { createTheme } from './theme.js';
 
 const KEY = 'todos';
 const form = document.querySelector('#add-form');
@@ -6,6 +7,20 @@ const input = document.querySelector('#new-todo');
 const list = document.querySelector('#todo-list');
 const count = document.querySelector('#count');
 const empty = document.querySelector('#empty');
+const themeButton = document.querySelector('#theme-toggle');
+const theme = createTheme();
+
+function applyTheme() {
+  document.documentElement.dataset.theme = theme.current;
+  document.documentElement.style.colorScheme = theme.current;
+  themeButton.textContent = theme.current === 'dark' ? 'Use light theme' : 'Use dark theme';
+}
+
+applyTheme();
+themeButton.addEventListener('click', () => {
+  theme.toggle();
+  applyTheme();
+});
 
 let todos = parseTodos(localStorage.getItem(KEY));
 

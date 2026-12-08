@@ -1,0 +1,45 @@
+name: Tests
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: TestSprite
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      # Runs first so a broken build does not spend TestSprite credits
+      - name: Unit tests
+        run: npm test
+
+      - name: Start the app
+        run: |
+          npm start > "$RUNNER_TEMP/app.log" 2>&1 &
+          curl --retry 20 --retry-delay 1 --retry-connrefused -fsS -o /dev/null http://127.0.0.1:3000/
+
+      - name: Install TestSprite
+        run: npm install -g --ignore-scripts --no-fund --no-audit @testsprite/testsprite-cli@0.19.0
+
+      # The local-dev environment is localhost:3000, reached through a tunnel
+      - name: TestSprite tests
+        env:
+          TESTSPRITE_API_KEY: ${{ secrets.TESTSPRITE_API_KEY }}
+        run: |
+          project=$(sed -n 's/^TESTSPRITE_PROJECT_ID=//p' testsprite.conf)
+          env_name=$(sed -n 's/^TESTSPRITE_ENV=//p' testsprite.conf)
+          testsprite run --project "$project" --env "$env_name" --wait --timeout 900
