@@ -1,4 +1,4 @@
-import { addTodo, toggleTodo, removeTodo, countRemaining, parseTodos } from './todos.js';
+import { addTodo, toggleTodo, removeTodo, countRemaining, filterTodos, parseTodos } from './todos.js';
 import { createTheme } from './theme.js';
 
 const KEY = 'todos';
@@ -7,6 +7,8 @@ const input = document.querySelector('#new-todo');
 const list = document.querySelector('#todo-list');
 const count = document.querySelector('#count');
 const empty = document.querySelector('#empty');
+const search = document.querySelector('#search-todos');
+const noResults = document.querySelector('#no-results');
 const themeButton = document.querySelector('#theme-toggle');
 const theme = createTheme();
 
@@ -31,7 +33,8 @@ function update(next) {
 }
 
 function render() {
-  list.replaceChildren(...todos.map((todo) => {
+  const visibleTodos = filterTodos(todos, search.value);
+  list.replaceChildren(...visibleTodos.map((todo) => {
     const item = document.createElement('li');
     item.className = todo.done ? 'done' : '';
 
@@ -57,7 +60,10 @@ function render() {
   const left = countRemaining(todos);
   count.textContent = `${left} ${left === 1 ? 'task' : 'tasks'} left`;
   empty.hidden = todos.length > 0;
+  noResults.hidden = todos.length === 0 || visibleTodos.length > 0;
 }
+
+search.addEventListener('input', render);
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
