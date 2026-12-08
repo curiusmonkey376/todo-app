@@ -17,8 +17,12 @@
       <input id="new-due-date" type="date" aria-label="Due date (optional)">
       <button type="submit">Add</button>
     </form>
+    <label class="sr-only" for="search-todos">Search tasks</label>
+    <input id="search-todos" type="text" placeholder="Search tasks" autocomplete="off">
     <p id="empty">Nothing here yet. Add your first task.</p>
+    <p id="no-results" hidden>No tasks match your search.</p>
     <ul id="todo-list"></ul>
+    <button id="clear-completed" class="clear-completed" type="button" hidden>Clear completed</button>
     <p id="count" aria-live="polite"></p>
   </main>
   <script type="module" src="app.js"></script>

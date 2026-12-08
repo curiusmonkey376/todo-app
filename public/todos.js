@@ -22,8 +22,19 @@ export function removeTodo(todos, id) {
   return todos.filter((t) => t.id !== id);
 }
 
+export function clearCompleted(todos) {
+  return todos.filter((t) => !t.done);
+}
+
 export function countRemaining(todos) {
   return todos.filter((t) => !t.done).length;
+}
+
+export function filterTodos(todos, query) {
+  const normalizedQuery = query.trim().toLocaleLowerCase();
+  return normalizedQuery
+    ? todos.filter((todo) => todo.text.toLocaleLowerCase().includes(normalizedQuery))
+    : todos;
 }
 
 export function parseTodos(json) {
