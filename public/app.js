@@ -1,10 +1,11 @@
-import { addTodo, toggleTodo, removeTodo, countRemaining, parseTodos } from './todos.js';
+import { addTodo, toggleTodo, removeTodo, clearCompleted, countRemaining, parseTodos } from './todos.js';
 import { createTheme } from './theme.js';
 
 const KEY = 'todos';
 const form = document.querySelector('#add-form');
 const input = document.querySelector('#new-todo');
 const list = document.querySelector('#todo-list');
+const clearCompletedButton = document.querySelector('#clear-completed');
 const count = document.querySelector('#count');
 const empty = document.querySelector('#empty');
 const themeButton = document.querySelector('#theme-toggle');
@@ -57,7 +58,13 @@ function render() {
   const left = countRemaining(todos);
   count.textContent = `${left} ${left === 1 ? 'task' : 'tasks'} left`;
   empty.hidden = todos.length > 0;
+  clearCompletedButton.hidden = !todos.some((todo) => todo.done);
 }
+
+clearCompletedButton.addEventListener('click', () => {
+  update(clearCompleted(todos));
+  input.focus();
+});
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
