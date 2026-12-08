@@ -4,6 +4,7 @@ import { createTheme } from './theme.js';
 const KEY = 'todos';
 const form = document.querySelector('#add-form');
 const input = document.querySelector('#new-todo');
+const dueDateInput = document.querySelector('#new-due-date');
 const list = document.querySelector('#todo-list');
 const clearCompletedButton = document.querySelector('#clear-completed');
 const count = document.querySelector('#count');
@@ -48,6 +49,16 @@ function render() {
     text.textContent = todo.text;
     label.append(box, text);
 
+    if (todo.dueDate) {
+      const dueDate = document.createElement('time');
+      dueDate.className = 'due-date';
+      dueDate.dateTime = todo.dueDate;
+      dueDate.textContent = `Due ${todo.dueDate}`;
+      item.append(label, dueDate);
+    } else {
+      item.append(label);
+    }
+
     const del = document.createElement('button');
     del.type = 'button';
     del.className = 'delete';
@@ -55,7 +66,7 @@ function render() {
     del.setAttribute('aria-label', `Delete ${todo.text}`);
     del.addEventListener('click', () => update(removeTodo(todos, todo.id)));
 
-    item.append(label, del);
+    item.append(del);
     return item;
   }));
   const left = countRemaining(todos);
@@ -74,8 +85,9 @@ search.addEventListener('input', render);
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
-  update(addTodo(todos, input.value));
+  update(addTodo(todos, input.value, undefined, dueDateInput.value));
   input.value = '';
+  dueDateInput.value = '';
   input.focus();
 });
 
